@@ -45,7 +45,7 @@
   "dependencies": {
     "@itsjust/core": "*",
     "html-to-image": "1.11.13",
-    "next": "16.2.9",
+    "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -58,7 +58,7 @@
     "postcss": ">=8.5.10"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.0",
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -72,14 +72,14 @@
     "eslint-config-next": "16.2.9",
     "husky": "^9.1.7",
     "jsdom": "^29.1.1",
-    "prettier": "^3.4.0",
+    "prettier": "^3.9.6",
     "tsup": "^8",
     "typescript": "^6",
     "vitest": "^5.1.1",
     "lint-staged": "^17.0.8"
   },
   "optionalDependencies": {
-    "@emnapi/runtime": "1.11.1"
+    "@emnapi/runtime": "1.11.3"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,md,css,mdx}": [
