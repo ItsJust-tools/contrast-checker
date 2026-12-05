@@ -7,6 +7,7 @@
  */
 
 import type { Exporter } from "@itsjust/core";
+import { sanitizeFilename } from "@/lib/filename-sanitizer";
 
 export const exporter: Exporter = {
   format: "pdf",
@@ -105,6 +106,7 @@ endobj`);
       let pos = 0;
       for (let i = 0; i < objects.length; i++) {
         const objStr = objects[i];
+        if (objStr === undefined) continue;
         xref += `${String(pos).padStart(10, "0")} 00000 n \n`;
         pos += objStr.length + 1;
       }
@@ -120,11 +122,14 @@ ${pos}
 
       const blob = new Blob([pdf], { type: "application/pdf" });
 
+      const sanitizedFilename = sanitizeFilename(
+        options?.filename ?? `contrast-check-report-${Date.now()}.pdf`,
+      );
+
       return {
         success: true,
         data: blob,
-        filename:
-          options?.filename ?? `contrast-check-report-${Date.now()}.pdf`,
+        filename: sanitizedFilename,
         format: "pdf",
       };
     } catch (error) {
@@ -132,7 +137,9 @@ ${pos}
       return {
         success: false,
         data: null,
-        filename: options?.filename ?? `contrast-check-report-${Date.now()}`,
+        filename: sanitizeFilename(
+          options?.filename ?? `contrast-check-report-${Date.now()}`,
+        ),
         format: "pdf",
         error: error instanceof Error ? error.message : "PDF export failed",
       };
