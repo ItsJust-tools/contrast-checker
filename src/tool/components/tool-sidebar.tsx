@@ -19,6 +19,7 @@ import {
   CVD_SHORT_LABELS,
 } from "@/lib/contrast";
 import type { AccessiblePair, SuggestionResult, CvdType } from "@/lib/contrast";
+import { copyToClipboard } from "@itsjust/core";
 import { CheckIcon, XIcon, TrashIcon } from "./icons";
 
 interface ToolSidebarProps {
@@ -86,7 +87,6 @@ function ColorSwatch({
         justifyContent: "center",
         fontSize: "0.6875rem",
         position: "relative",
-        outline: "none",
       }}
       role="button"
       tabIndex={0}
@@ -233,7 +233,7 @@ function CopyButton({ text, label = text }: { text: string; label?: string }) {
 
   const handleCopy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyToClipboard(text);
       setCopied(true);
     } catch {
       // clipboard API may not be available; silently ignore
@@ -808,6 +808,7 @@ export function ToolSidebar({
                   "color-mix(in srgb, var(--warning, #f59e0b) 8%, transparent)",
                 transition: "background-color 0.15s",
               }}
+              className="sidebar-fix-pair"
               role="button"
               tabIndex={0}
               title={pair.description}
@@ -1065,7 +1066,7 @@ export function ToolSidebar({
                   color: "var(--foreground)",
                   cursor: "pointer",
                   fontFamily: "inherit",
-                  transition: "all 0.1s",
+                  transition: "background-color 0.1s, border-color 0.1s",
                 }}
                 aria-label={`${label}${cvdType === type ? " (active)" : ""}`}
               >
