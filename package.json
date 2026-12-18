@@ -71,7 +71,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "husky": "^9.1.7",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.2.0",
     "prettier": "^3.9.6",
     "tsup": "^9",
     "typescript": "^6",
